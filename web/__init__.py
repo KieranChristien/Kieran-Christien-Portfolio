@@ -27,6 +27,11 @@ def create_app():
             "MFA_ENCRYPTION_KEY is not configured"
         )
 
+    # Debug configuration
+    app.config["DEBUG"] = env.get(
+        "FLASK_DEBUG", "false"
+    ).strip().lower() in {"1", "true", "yes", "on"}
+
     try:
         Fernet(mfa_encryption_key.encode("ascii"))
     except (ValueError, TypeError, UnicodeEncodeError) as exc:

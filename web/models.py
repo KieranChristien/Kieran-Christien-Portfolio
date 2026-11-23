@@ -1,7 +1,7 @@
 from flask import current_app
 from flask_login import UserMixin
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import Boolean, Integer, String, Text, false
+from sqlalchemy import Boolean, Integer, String, Text, true, false
 from werkzeug.security import generate_password_hash
 
 from web.extensions import db
