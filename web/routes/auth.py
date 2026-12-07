@@ -114,7 +114,7 @@ def _render_two_factor_settings(
 
 # Register new admins into the Admin database
 @auth.route('/admin/register', methods=["GET", "POST"])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 @owner_required
 def register():
     form = RegisterAdminForm()
@@ -160,7 +160,7 @@ def register():
 
 # Edit existing admin's details
 @auth.route('/admin/edit/<int:admin_id>', methods=["GET", "POST"])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 @self_or_owner_required
 def edit(admin_id):
     current_admin = db.get_or_404(Admin, admin_id)
@@ -278,7 +278,7 @@ def delete(admin_id):
 
 # Login admin
 @auth.route('/admin/login', methods=["GET", "POST"])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 def login():
     form = LoginAdminForm()
     if form.validate_on_submit():
@@ -495,7 +495,7 @@ def disable_two_factor():
 
 
 @auth.route("/admin/login/2fa", methods=["GET", "POST"])
-@limiter.limit("5 per minute")
+@limiter.limit("5 per minute", methods=["POST"])
 def verify_two_factor():
     """Complete login after password verification and TOTP."""
     _set_no_store_headers()

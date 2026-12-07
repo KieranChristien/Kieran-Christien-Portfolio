@@ -63,7 +63,7 @@ def flash_and_render_editor(message, category, form, project: Project | None = N
 
 
 @projects.route('/project/add', methods=['GET', 'POST'])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 @fresh_login_required
 def add():
     form = AddProjectForm()
@@ -169,7 +169,7 @@ def add():
 
 
 @projects.route('/project/edit/<int:project_id>', methods=['GET', 'POST'])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 @fresh_login_required
 def edit(project_id):
     project = db.get_or_404(Project, project_id)

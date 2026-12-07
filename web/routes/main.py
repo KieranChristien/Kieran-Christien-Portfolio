@@ -26,7 +26,7 @@ def styles():
 
 
 @main.route('/contact', methods=['GET', 'POST'])
-@limiter.limit("10 per minute")
+@limiter.limit("10 per minute", methods=["POST"])
 def contact():
     form = ContactForm()
     if form.validate_on_submit():
